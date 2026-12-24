@@ -1,0 +1,23 @@
+# 本地私有配置示例
+#
+# 用法：复制本文件为同目录下的 application-local.yml，并填写实际值。
+# application-local.yml 已被 .gitignore 忽略，请勿提交真实密钥或密码。
+#
+# 该文件由 application.yml 的 spring.config.import 自动导入，
+# 放在 zxyf-management/config/ 下（从后端目录或项目根目录启动均可生效）。
+
+app:
+  oss:
+    # 是否启用阿里云 OSS 头像上传；未启用时应用可正常启动，上传接口会返回未配置提示
+    enabled: true
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: <your-oss-access-key-id>
+    access-key-secret: <your-oss-access-key-secret>
+    bucket-name: <your-oss-bucket>
+    key-prefix: zxyf/emp/
+    # 可选：Bucket 公共访问域名（默认按 bucket + endpoint 推导）
+    public-base-url: https://<your-oss-bucket>.oss-cn-beijing.aliyuncs.com
+    # 图片访问方式：proxy = 后端 /files/** 代理读取（默认，适用于私有读 Bucket）；direct = OSS 公共读直链
+    access-mode: proxy
+    # proxy 模式下对外访问基地址（如 https://api.example.com），留空返回相对路径 /files/...
+    proxy-base-url: ""

@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "mvn compile (zxyf-management)",
+      "type": "shell",
+      "command": "mvn",
+      "args": ["-q", "-DskipTests", "compile"],
+      "options": {
+        "cwd": "${workspaceFolder}/zxyf-management"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "clear": false
+      }
+    }
+  ]
+}

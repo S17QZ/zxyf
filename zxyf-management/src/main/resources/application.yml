@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    # 本地私有配置（含数据库/OSS 等敏感配置，已加入 .gitignore，不随代码提交）。
+    # 同时兼容两种启动目录：zxyf-management 目录或项目根目录。
+    # 两处均为 optional：未配置 OSS 时应用仍可启动，上传接口返回“未配置”提示。
+    import: optional:file:./config/application-local.yml,optional:file:./zxyf-management/config/application-local.yml
+  application:
+    name: zxyf-management
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/zxyf?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${DB_PASSWORD:123456}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jackson:
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.zxyf.management.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+logging:
+  level:
+    com.zxyf.management.mapper: debug
+
+app:
+  oss:
+    # 阿里云 OSS 开关与配置；密钥只通过环境变量或本地私有配置注入，不写入项目代码
+    enabled: ${OSS_ENABLED:false}
+    endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    # 以下默认值为占位示例，部署时请通过环境变量或 config/application-local.yml 覆盖
+    bucket-name: ${OSS_BUCKET_NAME:example-bucket}
+    key-prefix: ${OSS_KEY_PREFIX:zxyf/emp/}
+    public-base-url: ${OSS_PUBLIC_BASE_URL:}
+    # 访问方式：proxy=由后端 /files/** 代理读取（默认，适用于私有读 Bucket）；direct=返回 OSS 公共读直链
+    access-mode: ${OSS_ACCESS_MODE:proxy}
+    # 代理访问的对外基地址（如后端独立域名 https://api.example.com）；留空返回相对路径 /files/...
+    proxy-base-url: ${OSS_PROXY_BASE_URL:}
+  jwt:
+    # 员工登录令牌（HS256）签名密钥：生产环境务必通过环境变量覆盖，建议至少 32 字节随机串
+    secret: ${JWT_SECRET:zxyf-management-zxyf-jwt-secret-key-change-me-2026}
+    # 令牌有效期（秒），默认 12 小时
+    expire-seconds: ${JWT_EXPIRE_SECONDS:43200}
+  security:
+    # 新增员工未填写密码时使用的初始密码；演示员工的初始密码见 sql/02_seed_demo_data.sql
+    initial-password: ${INITIAL_PASSWORD:123456}

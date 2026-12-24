@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "启动后端（ZxyfManagementApplication）",
+      "request": "launch",
+      "mainClass": "com.zxyf.management.ZxyfManagementApplication",
+      "projectName": "com.zxyf-zxyf-management",
+      "cwd": "${workspaceFolder}/zxyf-management",
+      "preLaunchTask": "mvn compile (zxyf-management)"
+    }
+  ]
+}
