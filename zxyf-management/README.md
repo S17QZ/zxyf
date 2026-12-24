@@ -17,8 +17,8 @@ ZXYF 人事管理平台后端服务，基于 Java 17、Spring Boot 3.3.6、MyBat
 ```text
 zxyf-management/
 ├─ config/
-│  ├─ application-local.example.yml   本地私有配置示例（随项目提供）
-│  └─ application-local.yml           本地私有配置（.gitignore 忽略，需自行创建）
+│  ├─ application-local.example.yml   本地私有配置示例
+│  └─ application-local.yml           本地私有配置（需自行创建）
 ├─ docs/                              各模块接口文档
 ├─ sql/
 │  ├─ 01_schema.sql                   数据库与全部业务表（幂等）
@@ -69,10 +69,10 @@ cmd /c "mysql -h 127.0.0.1 -u root -p zxyf < sql\02_seed_demo_data.sql"
 
 ### 2. 配置
 
-默认配置位于 `src/main/resources/application.yml`，只包含可公开的开发默认值。需要覆盖配置时，按以下任一方式提供：
+默认配置位于 `src/main/resources/application.yml`。需要覆盖配置时，按以下任一方式提供：
 
 - 环境变量；
-- 复制 `config/application-local.example.yml` 为 `config/application-local.yml` 并填写实际值（该文件已被 `.gitignore` 忽略）。
+- 复制 `config/application-local.example.yml` 为 `config/application-local.yml` 并填写实际值。
 
 ```bash
 cp config/application-local.example.yml config/application-local.yml

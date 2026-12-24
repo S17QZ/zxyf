@@ -56,7 +56,7 @@
 ├─ README.md
 ├─ scripts/                   Windows 便捷脚本（.cmd）
 ├─ zxyf-management/           后端工程（Spring Boot）
-│  ├─ config/                 本地私有配置示例（真实配置不入库）
+│  ├─ config/                 本地私有配置示例
 │  ├─ docs/                   接口文档
 │  ├─ sql/                    数据库初始化脚本
 │  ├─ src/main/java/...       业务代码
@@ -113,7 +113,6 @@ cmd /c "mysql -h 127.0.0.1 -u root -p zxyf < zxyf-management\sql\02_seed_demo_da
   cp zxyf-management/config/application-local.example.yml zxyf-management/config/application-local.yml
   ```
 
-  `application-local.yml` 已加入 `.gitignore`，不会被提交。
 - `JWT_SECRET` 在生产环境**必须**设置为随机长字符串；`application.yml` 中的默认值仅用于本地开发。
 
 完整环境变量说明见 [zxyf-management/README.md](zxyf-management/README.md)。
@@ -204,6 +203,6 @@ npm run smoke
 ## 开发与安全约定
 
 - 所有接口（除 `/login`、`/error` 及供 `<img>` 直接访问的 `/files/**` 外）都需要在请求头中携带登录返回的 `token`。
-- 请勿提交 `application-local.yml`、`.env` 等本地私有配置；项目中不包含任何真实密钥。
+- 请勿提交 `application-local.yml`、`.env` 等本地私有配置。
 - 生产部署前请修改数据库默认密码、JWT 默认密钥与演示账号密码，并通过网关/反向代理统一提供前端与后端服务。
 - 代码风格约定见 `.editorconfig`。提交前建议执行后端 `mvn test` 与前端 `npm run build`。

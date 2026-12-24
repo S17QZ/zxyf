@@ -1,7 +1,7 @@
 # 本地私有配置示例
 #
 # 用法：复制本文件为同目录下的 application-local.yml，并填写实际值。
-# application-local.yml 已被 .gitignore 忽略，请勿提交真实密钥或密码。
+# 请勿提交真实密钥或密码。
 #
 # 该文件由 application.yml 的 spring.config.import 自动导入，
 # 放在 zxyf-management/config/ 下（从后端目录或项目根目录启动均可生效）。

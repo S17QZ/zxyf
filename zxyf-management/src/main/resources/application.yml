@@ -3,7 +3,7 @@ server:
 
 spring:
   config:
-    # 本地私有配置（含数据库/OSS 等敏感配置，已加入 .gitignore，不随代码提交）。
+    # 本地私有配置（含数据库/OSS 等敏感配置）。
     # 同时兼容两种启动目录：zxyf-management 目录或项目根目录。
     # 两处均为 optional：未配置 OSS 时应用仍可启动，上传接口返回“未配置”提示。
     import: optional:file:./config/application-local.yml,optional:file:./zxyf-management/config/application-local.yml
